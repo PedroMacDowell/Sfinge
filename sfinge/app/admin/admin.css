@@ -1,0 +1,389 @@
+.admin {
+  background: #00000008;
+  min-height: 100dvh;
+}
+.admin .wrap {
+  max-width: 1140px;
+}
+.admin h2 {
+  font-size: 3rem;
+}
+.admin h3 {
+  font-size: 1.85rem;
+}
+.admin .panel {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #0001;
+}
+.admin .login {
+  width: min(500px, 92%);
+  margin: 10vh auto;
+  display: grid;
+  gap: 20px;
+}
+.admin p {
+  font-size: 0.9rem;
+  color: #000a;
+}
+.admin label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.admin :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid #0003;
+  min-height: 45px;
+  font: 400 1rem Poppins;
+  padding: 10px 13px;
+  min-width: 0;
+}
+.admin input[type="file"] {
+  font-size: 0.85rem;
+}
+.admin select {
+  appearance: none;
+  background: white
+    url("data:image/svg+xml,%3Csvg width='16' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 7 7 7-7' stroke='black' fill='none' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+}
+.manager {
+  padding-block: 40px;
+}
+.tabs,
+.tabs button,
+.save,
+.promo-state,
+.admin .check,
+.list button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.tabs {
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.tabs button {
+  border-radius: 8px;
+  background: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 12px 18px;
+}
+.tabs svg,
+.list svg {
+  width: 19px;
+  color: var(--red);
+}
+.tabs button[aria-pressed="true"] {
+  background: black;
+  color: white;
+}
+.admin fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.columns,
+.fields,
+.banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.columns {
+  grid-template-columns: 260px 1fr;
+  align-items: start;
+}
+.admin .list {
+  padding: 8px;
+  max-height: 830px;
+  overflow: auto;
+}
+.list button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  text-align: left;
+  font-weight: 600;
+}
+.list button[aria-pressed="true"],
+.list button:hover {
+  background: #0001;
+}
+.list small {
+  display: block;
+  font-weight: 400;
+}
+.list img {
+  width: 52px;
+  height: 48px;
+  object-fit: contain;
+}
+.list svg {
+  margin-left: auto;
+}
+.edit,
+.banners,
+.banner > div:last-child {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.edit hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.promo-state {
+  justify-content: space-between;
+  background: #0001;
+  padding: 16px;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+.promo-state button,
+.banner button {
+  text-decoration: underline;
+  font-size: 0.85rem;
+}
+.check input {
+  accent-color: var(--red);
+  width: 19px;
+  height: 19px;
+}
+.save {
+  background: black;
+  color: white;
+  border-radius: 10px;
+  position: sticky;
+  bottom: 10px;
+  justify-content: space-between;
+  padding: 14px 22px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  z-index: 1;
+}
+.save .primary {
+  min-height: 46px;
+  flex: none;
+}
+.banner {
+  border-top: 1px solid var(--line);
+  padding-block: 20px;
+  align-items: center;
+}
+.preview {
+  position: relative;
+  aspect-ratio: 2.5;
+  background-size: cover;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.preview img {
+  position: absolute;
+  height: 85%;
+  width: 47%;
+  object-fit: contain;
+  right: 6%;
+  top: 7%;
+}
+.preview b {
+  color: white;
+  position: absolute;
+  top: 40%;
+  left: 6%;
+  font: 800 clamp(1.3rem, 2.5vw, 2.5rem) var(--display);
+  text-transform: uppercase;
+  text-shadow: 1px 1px 4px black;
+}
+@media (max-width: 900px) {
+  .list {
+    display: none;
+  }
+  .columns,
+  .banner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .admin .panel {
+    padding: 18px;
+  }
+  .tabs {
+    gap: 6px;
+  }
+  .tabs button {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+  .tabs svg {
+    display: none;
+  }
+  .save {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .save span:empty {
+    display: none;
+  }
+  .manager {
+    padding-block: 26px;
+  }
+  .admin h2 {
+    font-size: 2.6rem;
+  }
+}
+
+.logout {
+  float: right;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  margin: 10px 0;
+}
+@media (max-width: 500px) {
+  .logout {
+    float: none;
+    display: block;
+    margin: 0 0 15px auto;
+  }
+}
+
+.admin .visibility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  padding: 18px 26px;
+}
+.visibility strong {
+  font-size: 1.06rem;
+}
+.visibility p {
+  font-size: 0.86rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 0.9rem;
+}
+.switch input {
+  appearance: none;
+  cursor: pointer;
+  margin: 0;
+  width: 54px;
+  height: 31px;
+  background: #0005;
+  border-radius: 30px;
+  padding: 4px;
+  transition: background 0.2s;
+}
+.switch input:checked {
+  background: var(--red);
+}
+.switch input:before {
+  display: block;
+  content: "";
+  width: 23px;
+  height: 23px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #0002;
+  transition: transform 0.2s;
+}
+.switch input:checked:before {
+  transform: translateX(23px);
+}
+@media (max-width: 540px) {
+  .switch {
+    flex-direction: column-reverse;
+    gap: 4px;
+    font-size: 0.77rem;
+  }
+  .admin .visibility {
+    padding: 15px;
+    gap: 10px;
+  }
+  .visibility p {
+    font-size: 0.78rem;
+  }
+}
+
+.panel textarea {
+  font: inherit;
+  line-height: 1.5;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  resize: vertical;
+}
+.panel .ride-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel .ride-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--red);
+}
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  text-align: center;
+}
+.photo-list img {
+  width: 115px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 6px;
+}
+.photo-list button,
+.panel.edit a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-edit {
+  margin: 20px 0 42px;
+}
+.home-edit label,
+.home-edit select {
+  min-width: 0;
+  width: 100%;
+}
+
+.media-field {
+  min-width: 0;
+}
+.media-field img {
+  width: 140px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+.media-field button {
+  text-decoration: underline;
+}
+.admin .panel.edit {
+  grid-template-columns: minmax(0, 1fr);
+}

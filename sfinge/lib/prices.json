@@ -1,0 +1,86 @@
+[
+  {
+    "id": "v29-pro",
+    "price": 989000,
+    "monthly": 82424,
+    "extended": 57071,
+    "pix": 100000
+  },
+  {
+    "id": "n10",
+    "price": 680000,
+    "monthly": 56674,
+    "extended": 39240,
+    "pix": 80000
+  },
+  {
+    "id": "v10-max-s",
+    "price": 859000,
+    "monthly": 71587,
+    "extended": 49569,
+    "pix": 100000
+  },
+  {
+    "id": "x18",
+    "price": 879900,
+    "monthly": 73337,
+    "extended": 50781,
+    "pix": 100000
+  },
+  {
+    "id": "v8-pro",
+    "price": 859000,
+    "monthly": 71587,
+    "extended": 49569,
+    "pix": 100000
+  },
+  {
+    "id": "v9-max",
+    "price": 879000,
+    "monthly": 73250,
+    "extended": 50724,
+    "pix": 100000
+  },
+  {
+    "id": "v20-mini",
+    "price": 767000,
+    "monthly": 63924,
+    "extended": 44261,
+    "pix": 100000
+  },
+  {
+    "id": "c3",
+    "price": 735000,
+    "monthly": 61250,
+    "extended": 42414,
+    "pix": 100000
+  },
+  {
+    "id": "x13",
+    "price": 949900,
+    "monthly": 79174,
+    "extended": 54821,
+    "pix": 100000
+  },
+  {
+    "id": "n5",
+    "price": 735000,
+    "monthly": 61250,
+    "extended": 42414,
+    "pix": 100000
+  },
+  {
+    "id": "x16",
+    "price": 980000,
+    "monthly": 81667,
+    "extended": 56552,
+    "pix": 100000
+  },
+  {
+    "id": "triciclo",
+    "price": 1090000,
+    "monthly": 90837,
+    "extended": 62900,
+    "pix": 100000
+  }
+]

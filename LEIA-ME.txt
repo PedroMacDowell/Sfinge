@@ -1,0 +1,21 @@
+﻿SFINGE   /   LOJA E PAINEL
+Guia de instalação local para Windows
+
+1. Extraia o ZIP em uma pasta nova. Instale o Node.js 22.13 ou superior.
+2. Execute 1-Preparar-Sfinge.cmd com conexão à internet. A instalação leva alguns minutos.
+3. A chave desta instalação é criada no arquivo Acesso-Sfinge.txt. Guarde esse arquivo em local seguro.
+4. Execute 2-Iniciar-Sfinge.cmd e mantenha a janela aberta. Aguarde o endereço aparecer.
+5. Use os atalhos Loja-Sfinge e Painel-Sfinge ou abra os endereços abaixo.
+
+Loja    http://localhost:5173/
+Painel  http://localhost:5173/admin
+
+No painel, informe a chave gerada na pasta. Na aba Preços e promoções, use Exibir preços na loja e clique em Salvar alterações. Ao ocultá-los, os valores ficam guardados no painel. A ficha do produto passa a oferecer a consulta pelo WhatsApp.
+
+Nas próximas vezes, basta executar 2-Iniciar-Sfinge.cmd. Para encerrar, pressione Ctrl+C na janela do servidor.
+
+A instalação inicia com os dados originais do catálogo. O banco local, as sessões e a chave da máquina de origem não fazem parte do ZIP. Alterações feitas nesta cópia ficam neste computador. Para guardar um backup local, preserve a pasta sfinge/.wrangler/state. Não exponha o servidor de desenvolvimento à internet.
+
+Consulte sfinge/README.md para instruções de manutenção.
+
+Na aba Banners e destaques, escolha os seis modelos da vitrine. Em Fotos e textos, edite cada modelo. Em Loja e contato, revise os textos institucionais e adicione as fotos, o endereço, os horários, os e-mails e o vídeo. O test ride fica em modo de consulta até a ativação dos pedidos. O mapa aparece após o cadastro do endereço.
