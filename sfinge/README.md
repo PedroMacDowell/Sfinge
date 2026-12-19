@@ -32,7 +32,7 @@ O site não consegue verificar se a pessoa usa verificação em duas etapas. Ati
 ## Credencial do Google
 
 1. Em https://console.cloud.google.com crie um projeto e abra **Google Auth Platform**.
-2. Configure o app como **Externo**, com o nome Sfinge e seu e-mail de suporte. Em **Público-alvo**, publique o app. Os escopos usados (`openid` e `email`) não exigem verificação.
+2. Configure o app como **Externo**, com o nome Sfinge e seu e-mail de suporte. Em **Público-alvo**, deixe o status **Testando** e adicione em **Usuários de teste** o e-mail de cada pessoa que vai entrar no painel. Quem não estiver nessa lista é bloqueado pelo Google, mesmo que esteja autorizado na aba **Segurança**.
 3. Em **Clientes**, crie um cliente do tipo **Aplicativo da Web** com estes URIs de redirecionamento autorizados:
    - `http://localhost:5173/api/acesso/google/retorno`
    - `https://SEU-PROJETO.vercel.app/api/acesso/google/retorno`
@@ -63,7 +63,7 @@ Endereços `vercel.app` pedem aos buscadores que não indexem o site. Com domín
 
 O servidor precisa rodar Node.js 22.13 ou superior (VPS ou plano com Node), atrás de um proxy HTTPS que preencha `X-Forwarded-For`. Hospedagem só com PHP não serve.
 
-1. Defina `APP_URL` com o domínio final e cadastre `https://DOMINIO/api/acesso/google/retorno` na credencial do Google.
+1. Defina `APP_URL` com o domínio final e cadastre `https://DOMINIO/api/acesso/google/retorno` na credencial do Google. Para dispensar a lista de usuários de teste, publique o app em **Público-alvo**. O botão só libera com a página **Marca** completa, que costuma pedir o link de uma política de privacidade. O site ainda não tem essa página.
 2. Mantenha as variáveis do Turso para continuar com o mesmo banco. Sem elas, o site usa o arquivo `data/sfinge.db`, que precisa de backup.
 3. Rode `npm ci`, `npm run build` e `npm start`.
 
