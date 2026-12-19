@@ -50,6 +50,7 @@ body {
     400 1rem/1.55 Poppins,
     sans-serif;
   color: #000;
+  background: #fff;
 }
 html {
   scroll-behavior: smooth;

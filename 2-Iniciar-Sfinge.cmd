@@ -11,5 +11,5 @@ if not errorlevel 1 (
   start "" "http://localhost:5173/"
   exit /b 0
 )
-call npm.cmd run dev -- --hostname localhost --port 5173
+call npm.cmd run dev -- --hostname localhost
 if errorlevel 1 pause

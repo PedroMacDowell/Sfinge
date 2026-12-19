@@ -28,10 +28,15 @@ yarn-error.log*
 
 # Local environment and keys
 .env*
+!.env.example
 .dev.vars*
 *.pem
 
+# Banco local: preços, acessos e fotos enviadas
+/data/
+
 # Checkout-local tool state
+.vercel/
 /.wrangler/
 /.sites-runtime/
 

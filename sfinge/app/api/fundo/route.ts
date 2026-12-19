@@ -1,13 +1,15 @@
-import { env } from "cloudflare:workers";
-import { sameSite, reject, isManager } from "@/lib/permissions";
+import { database } from "@/lib/db";
+import { currentManager, reject, sameSite } from "@/lib/permissions";
+
+// A Vercel recusa pedidos acima de 4,5 MB.
+const max = 4 * 1024 * 1024;
 export async function POST(req: Request) {
-  if (!sameSite(req) || !(await isManager())) return reject();
-  const max = 5 * 1024 * 1024;
+  const manager = sameSite(req) && (await currentManager());
+  if (!manager) return reject();
   const size = Number(req.headers.get("content-length"));
   if (!size || size > max) return new Response(null, { status: 413 });
-  const bytes = await req.arrayBuffer();
-  const sig = new Uint8Array(bytes, 0, Math.min(bytes.byteLength, 12));
-  const head = String.fromCharCode(...sig);
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  const head = String.fromCharCode(...bytes.subarray(0, 12));
   const type = head.startsWith("\x89PNG\r\n\x1a\n")
     ? "image/png"
     : head.startsWith("\xff\xd8\xff")
@@ -18,6 +20,10 @@ export async function POST(req: Request) {
   if (!type || bytes.byteLength > max)
     return new Response(null, { status: 400 });
   const key = crypto.randomUUID();
-  await env.BUCKET!.put(key, bytes, { httpMetadata: { contentType: type } });
+  const db = await database();
+  await db.execute({
+    sql: "INSERT INTO images (key, type, data, author, created) VALUES (?, ?, ?, ?, ?)",
+    args: [key, type, bytes, manager.email, Date.now()],
+  });
   return Response.json({ url: "/api/fundo/" + key });
 }

@@ -1,7 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 import { videoId } from "@/lib/content";
-import { Camera, ImagePlus, Store, Tag, Check } from "lucide-react";
+import {
+  Camera,
+  Check,
+  ImagePlus,
+  ShieldCheck,
+  Store,
+  Tag,
+} from "lucide-react";
+import Security from "./security";
 import {
   type Catalog,
   type Offer,
@@ -13,39 +21,9 @@ import {
 } from "@/lib/catalog";
 
 const headers = { "X-Sfinge": "admin" };
-function Unlock() {
-  const [message, set] = useState("");
-  return (
-    <form
-      className="panel login"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        const body = String(new FormData(e.currentTarget).get("key"));
-        set("Validando…");
-        try {
-          const res = await fetch("/api/acesso", {
-            method: "POST",
-            headers,
-            body,
-          });
-          if (res.ok) location.reload();
-          else set("Chave inválida. Confira o código de acesso.");
-        } catch {
-          set("Falha de conexão. Tente novamente.");
-        }
-      }}
-    >
-      <h2>Painel Sfinge</h2>
-      <p>Informe sua chave para gerenciar a loja.</p>
-      <label>
-        Chave de acesso
-        <input type="password" required name="key" autoComplete="off" />
-      </label>
-      <button className="primary">Entrar no painel</button>
-      <p role="status">{message}</p>
-    </form>
-  );
-}
+const maxUpload = 4 * 1024 * 1024;
+const expired =
+  "Sua sessão terminou. Abra o painel em outra aba, entre de novo e volte aqui para salvar.";
 function Amount({
   value,
   title,
@@ -74,11 +52,7 @@ function Amount({
     </label>
   );
 }
-export default function Dashboard({ initial }: { initial: Catalog | null }) {
-  if (!initial) return <Unlock />;
-  return <Editor initial={initial} />;
-}
-function Editor({ initial }: { initial: Catalog }) {
+export default function Dashboard({ initial }: { initial: Catalog }) {
   const [data, setData] = useState(initial),
     [tab, setTab] = useState(0),
     [id, select] = useState(products[0].id);
@@ -130,7 +104,7 @@ function Editor({ initial }: { initial: Catalog }) {
       | "newsImage"
       | "supportImage",
   ) {
-    if (file.size > 5242880) return status("Use uma imagem de até 5 MB.");
+    if (file.size > maxUpload) return status("Use uma imagem de até 4 MB.");
     loading(true);
     status("Enviando imagem…");
     try {
@@ -140,6 +114,7 @@ function Editor({ initial }: { initial: Catalog }) {
         body: file,
         headers,
       });
+      if (res.status === 403) return status(expired);
       if (!res.ok) throw Error();
       const { url } = (await res.json()) as { url: string };
       if (i === "gallery") patchPage({ photos: [...page.photos, url] });
@@ -203,6 +178,7 @@ function Editor({ initial }: { initial: Catalog }) {
         method: "PUT",
         body: JSON.stringify(data),
       });
+      if (res.status === 403) return status(expired);
       const result = (await res.json()) as Catalog & { error?: string };
       if (!res.ok) return status(result.error || "Não foi possível salvar.");
       setData(result);
@@ -244,6 +220,7 @@ function Editor({ initial }: { initial: Catalog }) {
           "Banners e destaques",
           "Loja e contato",
           "Fotos e textos",
+          "Segurança",
         ].map((label, i) => (
           <button
             key={label}
@@ -256,6 +233,7 @@ function Editor({ initial }: { initial: Catalog }) {
                 <ImagePlus key="im" />,
                 <Store key="st" />,
                 <Camera key="cam" />,
+                <ShieldCheck key="sec" />,
               ][i]
             }
             {label}
@@ -441,7 +419,7 @@ function Editor({ initial }: { initial: Catalog }) {
             <p>
               Escolha o modelo e envie uma imagem de fundo sem texto ou veículo.
               A loja sobrepõe a foto do catálogo. Use uma imagem horizontal de
-              2.000 × 800 pixels, em JPG, PNG ou WebP, até 5 MB.
+              2.000 × 800 pixels, em JPG, PNG ou WebP, até 4 MB.
             </p>
             {data.slides.map((item, i) => {
               const bg = backdrop(item);
@@ -526,7 +504,7 @@ function Editor({ initial }: { initial: Catalog }) {
             <h3>Galeria</h3>
             <p>
               A foto do catálogo é a capa. Adicione até seis fotos em JPG, PNG
-              ou WebP, com até 5 MB cada.
+              ou WebP, com até 4 MB cada.
             </p>
             <div className="photo-list">
               <div>
@@ -633,7 +611,7 @@ function Editor({ initial }: { initial: Catalog }) {
             <h3>Test ride e apresentação</h3>
             <p>
               A capa ocupa o espaço da apresentação até que você informe um link
-              do YouTube. Use imagens horizontais de até 5 MB.
+              do YouTube. Use imagens horizontais de até 4 MB.
             </p>
             <label>
               Chamada do test ride
@@ -697,14 +675,27 @@ function Editor({ initial }: { initial: Catalog }) {
           </div>
         )}
       </fieldset>
-      <div className="save">
-        <span role="status">
-          {msg || (dirty ? "Alterações pendentes" : "")}
-        </span>
-        <button className="primary" onClick={save} disabled={busy || !dirty}>
-          Salvar alterações
-        </button>
-      </div>
+      {tab === 4 && (
+        <Security
+          version={data.version}
+          dirty={dirty}
+          restored={(catalog) => {
+            setData(catalog);
+            change(false);
+            status("Versão restaurada na loja.");
+          }}
+        />
+      )}
+      {(tab !== 4 || dirty) && (
+        <div className="save">
+          <span role="status">
+            {msg || (dirty ? "Alterações pendentes" : "")}
+          </span>
+          <button className="primary" onClick={save} disabled={busy || !dirty}>
+            Salvar alterações
+          </button>
+        </div>
+      )}
     </div>
   );
 }

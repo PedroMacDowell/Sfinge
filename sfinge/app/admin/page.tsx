@@ -1,6 +1,8 @@
-import { isManager } from "@/lib/permissions";
+import { currentManager } from "@/lib/permissions";
+import { hasDatabase } from "@/lib/settings";
 import { readCatalog } from "@/lib/store";
 import Dashboard from "./dashboard";
+import Login from "./login";
 import "./admin.css";
 
 export const dynamic = "force-dynamic";
@@ -8,8 +10,9 @@ export const metadata = {
   title: "Painel | Sfinge",
   robots: { index: false, follow: false },
 };
-export default async function Admin() {
-  const initial = (await isManager()) ? await readCatalog() : null;
+type Props = { searchParams: Promise<{ erro?: string | string[] }> };
+export default async function Admin({ searchParams }: Props) {
+  const manager = hasDatabase() ? await currentManager() : null;
   return (
     <main className="admin">
       <header>
@@ -20,7 +23,11 @@ export default async function Admin() {
           <a href="/">Ver loja</a>
         </div>
       </header>
-      <Dashboard initial={initial} />
+      {manager ? (
+        <Dashboard initial={await readCatalog()} />
+      ) : (
+        <Login error={String((await searchParams).erro ?? "")} />
+      )}
     </main>
   );
 }

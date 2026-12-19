@@ -1,5 +1,8 @@
+import "server-only";
+import { describeChanges } from "./changes";
 import { contentDefaults } from "./content";
-import { env } from "cloudflare:workers";
+import { database } from "./db";
+import { hasDatabase } from "./settings";
 import { products, onSale, today, type Catalog } from "./catalog";
 
 import amounts from "./prices.json";
@@ -52,13 +55,9 @@ export async function publicCatalog(): Promise<Catalog> {
     ),
   };
 }
-export async function readCatalog(): Promise<Catalog> {
-  const row = await env
-    .DB!.prepare("SELECT data FROM catalog WHERE id=1")
-    .first<{ data: string }>();
+function complete(json: string): Catalog {
   const base = defaults();
-  if (!row) return base;
-  const data = JSON.parse(row.data);
+  const data = JSON.parse(json);
   return {
     ...base,
     ...data,
@@ -66,21 +65,70 @@ export async function readCatalog(): Promise<Catalog> {
     profile: { ...base.profile, ...data.profile },
   };
 }
-export async function saveCatalog(input: Catalog) {
-  const next = { ...input, version: input.version + 1 };
-  const json = JSON.stringify(next);
-  const db = env.DB!;
-  const query =
-    input.version === 0
-      ? db
-          .prepare(
-            "INSERT OR IGNORE INTO catalog(id,version,data) VALUES(1,1,?)",
-          )
-          .bind(json)
-      : db
-          .prepare(
-            "UPDATE catalog SET version=?,data=? WHERE id=1 AND version=?",
-          )
-          .bind(next.version, json, input.version);
-  return (await query.run()).meta.changes === 1 ? next : null;
+export async function readCatalog(): Promise<Catalog> {
+  // Sem banco configurado, a vitrine mostra o catálogo original.
+  if (!hasDatabase()) return defaults();
+  const db = await database();
+  const { rows } = await db.execute("SELECT data FROM catalog WHERE id = 1");
+  return rows.length ? complete(String(rows[0].data)) : defaults();
 }
+
+const keepVersions = 200;
+/** Grava uma nova versão. Devolve null se outra pessoa salvou antes. */
+export async function saveCatalog(
+  input: Catalog,
+  author: string,
+  note?: string,
+) {
+  const db = await database();
+  const tx = await db.transaction("write");
+  try {
+    const { rows } = await tx.execute("SELECT data FROM catalog WHERE id = 1");
+    const before = rows.length ? complete(String(rows[0].data)) : defaults();
+    if (before.version !== input.version) return null;
+    const next = { ...input, version: input.version + 1 };
+    const changes = describeChanges(before, next);
+    const keep = (catalog: Catalog, lines: string[], by: string) =>
+      tx.execute({
+        sql: "INSERT INTO history (version, data, changes, author, created) VALUES (?, ?, ?, ?, ?)",
+        args: [
+          catalog.version,
+          JSON.stringify(catalog),
+          JSON.stringify(lines),
+          by,
+          Date.now(),
+        ],
+      });
+    if (!rows.length) await keep(before, ["Catálogo original"], "");
+    await keep(next, note ? [note, ...changes] : changes, author);
+    await tx.execute({
+      sql: "INSERT OR REPLACE INTO catalog (id, version, data) VALUES (1, ?, ?)",
+      args: [next.version, JSON.stringify(next)],
+    });
+    // Preserva sempre o catálogo original, que é a versão 0.
+    await tx.execute({
+      sql: "DELETE FROM history WHERE version > 0 AND version <= ?",
+      args: [next.version - keepVersions],
+    });
+    await tx.commit();
+    return next;
+  } finally {
+    tx.close();
+  }
+}
+export async function readVersion(version: number) {
+  const db = await database();
+  const { rows } = await db.execute({
+    sql: "SELECT data FROM history WHERE version = ?",
+    args: [version],
+  });
+  return rows.length ? complete(String(rows[0].data)) : null;
+}
+export const conflict = () =>
+  Response.json(
+    {
+      error:
+        "Outra pessoa editou a loja. Recarregue a página e confira os valores.",
+    },
+    { status: 409 },
+  );

@@ -387,3 +387,96 @@
 .admin .panel.edit {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.admin .google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  background: white;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.admin .google:hover {
+  background: #0000000a;
+}
+.admin .login-error {
+  border-left: 3px solid var(--red);
+  padding-left: 12px;
+  color: black;
+}
+.admin .security {
+  display: grid;
+  gap: 20px;
+}
+.security .panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.admin .security-status {
+  position: sticky;
+  top: 10px;
+  z-index: 1;
+  background: black;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 22px;
+}
+.admin .security-status:empty {
+  display: none;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.rows span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rows small {
+  display: block;
+  color: #000a;
+}
+.rows :is(em, time) {
+  flex: none;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: #000a;
+}
+.rows button {
+  flex: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.85rem;
+}
+.authorize {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.authorize label {
+  flex: 1;
+  min-width: 0;
+}
+.authorize .primary {
+  min-height: 45px;
+}
+@media (max-width: 600px) {
+  .authorize {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
