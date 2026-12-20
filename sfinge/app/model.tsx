@@ -8,7 +8,7 @@ import {
   whats,
   onSale,
 } from "@/lib/catalog";
-import { Benefits, Price, Specs, WhatsIcon } from "./shared";
+import { Benefits, Price, Specs } from "./shared";
 import { Cards } from "./listing";
 
 function Gallery({ p, photos }: { p: Product; photos: string[] }) {
@@ -173,7 +173,6 @@ export default function Model({
               target="_blank"
               rel="noopener"
             >
-              <WhatsIcon />
               {catalog.showPrices ? "Tenho interesse" : "Consultar preço"}
             </a>
             <a className="text-link" href={"/test-ride?modelo=" + p.id}>

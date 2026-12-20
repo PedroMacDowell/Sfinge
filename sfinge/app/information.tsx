@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { type Catalog, products, whats, today } from "@/lib/catalog";
 import { videoId } from "@/lib/content";
-import { WhatsIcon } from "./shared";
 type Props = { catalog: Catalog };
 const wa = (catalog: Catalog, text: string) =>
   "https://wa.me/" +
@@ -203,7 +202,6 @@ export function Ride({ catalog }: Props) {
           )}
           <input type="hidden" name="text" value={"Olá, Sfinge! " + message} />
           <button className="primary">
-            <WhatsIcon />
             {enabled ? "Solicitar pelo WhatsApp" : "Consultar disponibilidade"}
           </button>
         </form>
@@ -381,9 +379,7 @@ export function Footer({ catalog }: Props) {
             href={whats(catalog.phone)}
             target="_blank"
             rel="noopener"
-            className="with-icon"
           >
-            <WhatsIcon />
             {catalog.phone.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3")}
           </a>
           {email && <a href={"mailto:" + email}>{email}</a>}

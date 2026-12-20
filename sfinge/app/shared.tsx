@@ -22,23 +22,6 @@ import {
   type Offer,
 } from "@/lib/catalog";
 
-function WhatsIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      fill="currentColor"
-      width="21"
-      height="21"
-    >
-      <path
-        fillRule="evenodd"
-        d="M12 1.5A10.4 10.4 0 0 0 3 17.1L1.5 22.8l5.8-1.5A10.4 10.4 0 1 0 12 1.5Zm0 1.9a8.55 8.55 0 1 1-4.4 15.9l-3.5.9.9-3.4A8.55 8.55 0 0 1 12 3.4Z"
-      />
-      <path d="M8.1 7.2c.2-.2.5-.3 1.1-.3.4 0 .5.2.7.6l1 2.1c.3.6-.5 1.2-1 1.8.9 1.7 2 2.6 3.7 3.3.3.1.5 0 .7-.2l1-1.3c.2-.2.4-.2.7-.1l2.3 1.1c.5.2.3 1.6-.2 2.2-.7.9-2.1 1.3-3.1 1.1-3.5-.7-6.3-3.4-7.6-6-1-1.9-.4-3.3.7-4.3Z" />
-    </svg>
-  );
-}
 const benefits = [
   [ShieldCheck, "1 ano de garantia", "Motor, módulo e bateria"],
   [BadgeCheck, "1 revisão gratuita", "Para o seu modelo Sfinge"],
@@ -259,4 +242,4 @@ function FAQ() {
     </section>
   );
 }
-export { WhatsIcon, Hero, Price, Specs, Benefits, FAQ };
+export { Hero, Price, Specs, Benefits, FAQ };

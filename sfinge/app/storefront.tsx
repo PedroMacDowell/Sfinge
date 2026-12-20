@@ -9,7 +9,7 @@ import {
   type Catalog,
 } from "@/lib/catalog";
 import Home, { Values } from "./home";
-import { WhatsIcon, Benefits, FAQ } from "./shared";
+import { Benefits, FAQ } from "./shared";
 import { Listing } from "./listing";
 import Model from "./model";
 import { Footer, Ride, About, Rules, Support, Visit } from "./information";
@@ -118,7 +118,6 @@ function Header({ page, catalog }: { page: Page; catalog: Catalog }) {
           rel="noopener"
           onClick={() => show(false)}
         >
-          <WhatsIcon />
           Fale conosco
         </a>
         <button

@@ -853,9 +853,6 @@ dt {
     padding-inline: 12px;
     gap: 6px;
   }
-  .contact svg {
-    width: 18px;
-  }
   .hero-content {
     width: 100%;
     display: block;
@@ -1033,9 +1030,6 @@ dt {
   }
 }
 @media (max-width: 370px) {
-  .contact svg {
-    display: none;
-  }
   .logo {
     width: 116px;
   }
